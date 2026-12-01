@@ -58,7 +58,7 @@ pip install mineru              # 可选：扫描件/表格解析需要，模型
 
 ### 2. 配置 API Key
 
-在项目根目录创建 `.env`（该文件已被 gitignore，不会提交）：
+复制根目录的 `.env.example` 为 `.env`，填入你自己的 Key（`.env` 已被 gitignore，不会提交）：
 
 ```
 DASHSCOPE_API_KEY=你的百炼APIKey
