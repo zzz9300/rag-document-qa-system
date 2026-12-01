@@ -1,0 +1,109 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #f0f2f5;
+  color: #1f2329;
+}
+
+#app { height: 100vh; display: flex; flex-direction: column; }
+
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e5e6eb;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.header h1 { font-size: 17px; font-weight: 600; }
+.header .tabs { display: flex; gap: 4px; }
+.header .tab {
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4e5969;
+  border: none;
+  background: none;
+}
+.header .tab.active { background: #e8f3ff; color: #165dff; font-weight: 500; }
+.header .stats { margin-left: auto; font-size: 13px; color: #86909c; }
+
+.main { flex: 1; overflow: hidden; display: flex; justify-content: center; }
+.panel { width: 100%; max-width: 860px; display: flex; flex-direction: column; padding: 16px; overflow: hidden; }
+
+/* 聊天 */
+.messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 12px; }
+.msg { display: flex; }
+.msg.user { justify-content: flex-end; }
+.bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.msg.user .bubble { background: #165dff; color: #fff; }
+.msg.assistant .bubble { background: #fff; border: 1px solid #e5e6eb; }
+.sources { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.source-chip {
+  font-size: 12px;
+  background: #f2f3f5;
+  color: #4e5969;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #e5e6eb;
+}
+.empty-hint { color: #86909c; text-align: center; margin-top: 80px; font-size: 14px; line-height: 2; }
+
+.input-bar { display: flex; gap: 8px; padding-top: 12px; flex-shrink: 0; }
+.input-bar textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid #e5e6eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  height: 52px;
+  background: #fff;
+}
+.input-bar textarea:focus { border-color: #165dff; }
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  font-size: 14px;
+  cursor: pointer;
+  background: #165dff;
+  color: #fff;
+}
+.btn:disabled { background: #c9cdd4; cursor: not-allowed; }
+.btn.ghost { background: #fff; color: #4e5969; border: 1px solid #e5e6eb; }
+.btn.danger { background: #fff; color: #f53f3f; border: 1px solid #fdcdc5; padding: 4px 12px; font-size: 13px; }
+
+/* 文档管理 */
+.upload-row { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+.doc-table { background: #fff; border-radius: 8px; border: 1px solid #e5e6eb; overflow-y: auto; flex: 1; }
+.doc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f2f3f5;
+  font-size: 14px;
+}
+.doc-row:last-child { border-bottom: none; }
+.doc-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 12px; padding: 2px 10px; border-radius: 10px; flex-shrink: 0; }
+.badge.done { background: #e8ffea; color: #00b42a; }
+.badge.processing, .badge.pending { background: #fff7e8; color: #ff7d00; }
+.badge.failed { background: #ffece8; color: #f53f3f; }
+.doc-chunks { color: #86909c; font-size: 13px; width: 70px; text-align: right; flex-shrink: 0; }
+.doc-error { font-size: 12px; color: #f53f3f; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
